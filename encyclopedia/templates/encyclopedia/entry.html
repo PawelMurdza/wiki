@@ -1,0 +1,38 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block body %}
+<style>
+    #edit-link {
+        font-size: 20px;
+        color: blue;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-block;
+        width: 150px;
+        margin-top: 20px;
+        padding: 10px;
+    }
+
+    #divider {
+        border-bottom: 1px solid #dfe1e5;
+    }
+    #body {
+        margin-top: 5px;
+    }
+</style>
+
+<div id="edit-link">
+    <a href="{% url 'edit_entry' entry=title %}">Edit Page</a>
+</div>
+
+<div id="divider"></div>
+
+
+<div id="body">
+    {{ body_content|safe }}
+</div>
+{% endblock %}

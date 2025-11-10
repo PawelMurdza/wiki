@@ -1,0 +1,32 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block body %}
+<h1>Create New Entry</h1>
+
+<style>
+    #id_create_title {
+        margin-left: 5px;
+    }
+
+    label {
+        font-family: monospace;
+    }
+
+    label[for="id_create_text"] {
+        display: block;
+        margin-bottom: 5px;
+        font-family: monospace;
+    }
+</style>
+
+<form method="post" action="{% url 'create_entry' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+{% endblock %}
